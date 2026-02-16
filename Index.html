@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Тест: Ваш стиль управления</title>
+    <!-- Подключаем Google Fonts для современного шрифта -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        /* === СБРОС И ПЕРЕМЕННЫЕ === */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(145deg, #f3f5fb 0%, #e9eefa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            margin: 0;
+            line-height: 1.5;
+            color: #1e293b;
+        }
+
+        /* === ОСНОВНОЙ КОНТЕЙНЕР === */
+        .test-card {
+            max-width: 720px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 20, 30, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        /* === ПРОГРЕСС-БАР === */
+        .progress-area {
+            padding: 24px 32px 8px 32px;
+        }
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            font-weight: 500;
+            color: #4b587c;
+            letter-spacing: 0.3px;
+            margin-bottom: 8px;
+        }
+        .progress-bar-container {
+            height: 8px;
+            background: rgba(0, 0, 0, 0.08);
+            border-radius: 100px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3c6e71, #4f9da6);
+            border-radius: 100px;
+            transition: width 0.4s cubic-bezier(0.2, 0.9, 0.3, 1);
+            box-shadow: 0 0 8px rgba(60, 110, 113, 0.5);
+        }
+
+        /* === ЗАГОЛОВОК ТЕСТА === */
+        .test-header {
+            padding: 8px 32px 16px 32px;
+        }
+        .test-title {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #1e2f4b, #284b63);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 4px;
+        }
+        .test-sub {
+            font-size: 15px;
+            color: #536b8a;
+            font-weight: 400;
+        }
+
+        /* === КОНТЕНТ (ВОПРОСЫ / РЕЗУЛЬТАТ) === */
+        .content-area {
+            padding: 8px 32px 32px 32px;
+        }
+
+        /* Стили вопросов */
+        .question-text {
+            font-size: 22px;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 24px;
+            color: #0f2a3f;
+            padding-right: 10px;
+        }
+
+        .answers-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 32px;
+        }
+
+        .answer-btn {
+            background: white;
+            border: 2px solid rgba(60, 110, 113, 0.15);
+            border-radius: 30px;
+            padding: 18px 22px;
+            font-size: 17px;
+            font-weight: 500;
+            text-align: left;
+            color: #1e3a4d;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0, 20, 30, 0.05);
+            line-height: 1.4;
+            backdrop-filter: blur(5px);
+            background: rgba(255,255,255,0.7);
+        }
+
+        .answer-btn:hover {
+            transform: scale(1.01) translateY(-2px);
+            border-color: #3c6e71;
+            background: white;
+            box-shadow: 0 14px 22px -8px rgba(60, 110, 113, 0.3);
+        }
+
+        .answer-btn:active {
+            transform: scale(0.99);
+        }
+
+        /* Стили результата */
+        .result-box {
+            background: rgba(255,255,255,0.5);
+            backdrop-filter: blur(8px);
+            border-radius: 32px;
+            padding: 32px 28px;
+            border: 1px solid rgba(255,255,255,0.8);
+            box-shadow: 0 15px 30px -15px rgba(30, 45, 60, 0.3);
+        }
+
+        .result-title {
+            font-size: 30px;
+            font-weight: 700;
+            background: linear-gradient(145deg, #1d4d5b, #2f6877);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .result-description {
+            font-size: 17px;
+            color: #253c4e;
+            margin-bottom: 24px;
+            line-height: 1.6;
+            font-weight: 400;
+        }
+
+        .result-recommendation {
+            background: rgba(60, 110, 113, 0.1);
+            padding: 22px 18px;
+            border-radius: 24px;
+            border-left: 6px solid #3c6e71;
+            font-size: 16px;
+            color: #173e4c;
+            margin-bottom: 28px;
+            font-weight: 500;
+        }
+
+        .reset-btn {
+            background: white;
+            border: 2px solid #3c6e71;
+            color: #1e4e5a;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 600;
+            width: 100%;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.03);
+            backdrop-filter: blur(5px);
+        }
+
+        .reset-btn:hover {
+            background: #3c6e71;
+            color: white;
+            border-color: #3c6e71;
+        }
+
+        /* Кнопка "Назад" (скрыта по умолчанию) */
+        .back-btn {
+            background: none;
+            border: none;
+            color: #4f6d7d;
+            font-weight: 500;
+            font-size: 15px;
+            padding: 12px 0 0 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            opacity: 0.8;
+            transition: 0.2s;
+        }
+        .back-btn:hover {
+            opacity: 1;
+            color: #1d3b49;
+        }
+        .back-btn.hidden {
+            display: none;
+        }
+
+        /* Адаптация под мобильные */
+        @media (max-width: 500px) {
+            .test-card { border-radius: 32px; }
+            .progress-area { padding: 20px 20px 8px 20px; }
+            .test-header { padding: 8px 20px 12px 20px; }
+            .content-area { padding: 8px 20px 28px 20px; }
+            .question-text { font-size: 20px; }
+            .answer-btn { padding: 16px 18px; font-size: 16px; }
+            .result-title { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="test-card" id="testCard">
+        <!-- ПРОГРЕСС БАР -->
+        <div class="progress-area" id="progressArea">
+            <div class="progress-text">
+                <span id="progressStatus">Вопрос <span id="currentQ">1</span> из <span id="totalQ">10</span></span>
+                <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- ЗАГОЛОВОК ВСЕГДА ВИДЕН -->
+        <div class="test-header">
+            <h1 class="test-title">Ваш стиль управления</h1>
+            <div class="test-sub" id="headerSub">Директор или Коуч?</div>
+        </div>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <div class="content-area" id="contentArea"></div>
+
+        <!-- КНОПКА НАЗАД (будет показана во время прохождения) -->
+        <div class="progress-area" style="padding-top: 0;" id="backButtonContainer">
+            <button class="back-btn hidden" id="backBtn">← Назад</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            // --- ДАННЫЕ ТЕСТА (МЕТОДОЛОГИЯ ИЗ БЛОКА 1) ---
+            const questions = [
+                {
+                    text: "Ваш сотрудник (Вася) приходит с задачей, но у него явно что-то пошло не так. Ваша первая реакция?",
+                    answers: [
+                        { text: "Спросить: «Что именно пошло не так и какие у тебя варианты решения?»", weight: 4 },
+                        { text: "Сразу дать ему готовое решение и четкий план исправления.", weight: 1 },
+                        { text: "Сказать: «Разбирайся сам, ты же специалист», и уйти.", weight: 2 },
+                        { text: "Вызвать его на общий сбор команды, чтобы все обсудили его ошибку.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вы делегируете Васе важную отчетность, но сомневаетесь, справится ли он. Что вы сделаете?",
+                    answers: [
+                        { text: "Попрошу его составить план работы, а потом регулярно буду сверять с ним ход выполнения.", weight: 4 },
+                        { text: "Буду каждый день проверять каждый его шаг, чтобы не допустить ошибки.", weight: 1 },
+                        { text: "Сделаю большую часть отчета сам, чтобы быть уверенным в результате.", weight: 2 },
+                        { text: "Напишу подробную 10-страничную инструкцию и скину ему в мессенджер.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Сотрудник предлагает идею, которая кажется вам рискованной. Как вы отреагируете?",
+                    answers: [
+                        { text: "Скажу: «Идея интересная. Что нам нужно предусмотреть, чтобы минимизировать риски?»", weight: 4 },
+                        { text: "Отвечу: «Нет, это слишком рискованно, делаем по старинке».", weight: 1 },
+                        { text: "Скажу: «Ок, пробуй, если получится — хорошо».", weight: 2 },
+                        { text: "Попрошу его подготовить полный анализ рисков и выгоды в письменном виде.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вася совершил ошибку в отчете для клиента. Ваши действия?",
+                    answers: [
+                        { text: "Укажу на ошибку и задам вопрос: «Чему мы научились и как сделаем, чтобы в следующий раз было без ошибок?»", weight: 4 },
+                        { text: "Сделаю ему выговор и напишу замечание в личное дело.", weight: 1 },
+                        { text: "Быстро исправлю ошибку сам, пока клиент не заметил.", weight: 2 },
+                        { text: "Соберу планерку на тему «Как избегать ошибок в отчетности».", weight: 3 }
+                    ]
+                },
+                {
+                    text: "У сотрудника низкая мотивация, он работает «спустя рукава». Ваш подход?",
+                    answers: [
+                        { text: "Проведу индивидуальную встречу, чтобы узнать причины и понять, что ему интересно.", weight: 4 },
+                        { text: "Пригрожу штрафами и лишением премии.", weight: 1 },
+                        { text: "Попробую его взбодрить и повеселить, чтобы поднять настроение.", weight: 2 },
+                        { text: "Введу систему KPI и рейтингов, чтобы конкуренция заставила работать лучше.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вас просят срочно сдать проект, а у команды аврал. Вы...",
+                    answers: [
+                        { text: "Спрашиваю команду: «Как мы можем перераспределить задачи или расставить приоритеты, чтобы успеть в срок?»", weight: 4 },
+                        { text: "Сам составляю жесткий график работы на вечер и выходные и спускаю его вниз.", weight: 1 },
+                        { text: "Остаюсь после работы и делаю самый сложный кусок работы за них.", weight: 2 },
+                        { text: "Инициирую встречу с заказчиком, чтобы перенести дедлайн.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вася просит повышения. У него неплохие результаты, но есть зоны роста. Что вы ответите?",
+                    answers: [
+                        { text: "«Вася, я вижу твой рост. Давай составим план развития на 3 месяца...»", weight: 4 },
+                        { text: "«Ты еще не дорос, работай дальше».", weight: 1 },
+                        { text: "Подумаю: «Лучше уж повышу, чем искать нового» и соглашусь.", weight: 2 },
+                        { text: "«Принеси справку о курсах повышения квалификации, тогда поговорим».", weight: 3 }
+                    ]
+                },
+                {
+                    text: "У сотрудника конфликт с коллегой из другого отдела. Ваша роль?",
+                    answers: [
+                        { text: "Выслушаю обе стороны, чтобы они сами нашли решение.", weight: 4 },
+                        { text: "Вызову «ковер» и устрою разнос обоим.", weight: 1 },
+                        { text: "Посоветую не обращать внимания и просто делать работу.", weight: 2 },
+                        { text: "Напишу служебную записку начальнику того отдела.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вы понимаете, что новые цели, поставленные сверху, пугают команду. Ваши действия?",
+                    answers: [
+                        { text: "Помогу команде разбить большую цель на маленькие шаги и найти ресурсы.", weight: 4 },
+                        { text: "Скажу: «Цели не обсуждаются, приказ есть приказ».", weight: 1 },
+                        { text: "Постараюсь взять основную нагрузку на себя, чтобы команда не перегорела.", weight: 2 },
+                        { text: "Буду регулярно проводить совещания по статусам.", weight: 3 }
+                    ]
+                },
+                {
+                    text: "Вася пришел к вам не с проблемой, а с готовым, но нестандартным решением. Ваша фраза?",
+                    answers: [
+                        { text: "«Крутая идея! Что тебе нужно от меня для её реализации?»", weight: 4 },
+                        { text: "«Мы так никогда не делали, давай не рисковать».", weight: 1 },
+                        { text: "«Хорошо, я подумаю об этом на досуге».", weight: 2 },
+                        { text: "«А есть ли исследования, подтверждающие эффективность?»", weight: 3 }
+                    ]
+                }
+            ];
+
+            const results = [
+                {
+                    title: "Контролер",
+                    description: "Вы — сильный руководитель, привыкший держать все под контролем. Вы четко ставите задачи и требуете их исполнения. Это дает результат здесь и сейчас, но рискует убить инициативу в сотрудниках и создать текучку. Вы тратите свою энергию на контроль, вместо того чтобы тратить ее на стратегию.",
+                    recommendation: "Освойте инструменты коучингового подхода. На тренинге «Лидер-коуч» вы узнаете, как задавать правильные вопросы вместо раздачи готовых ответов. Выбирайте тариф «Базовый»."
+                },
+                {
+                    title: "Исполнитель",
+                    description: "Вы — надежный член команды, который привык отвечать за результат лично. Когда сложно, вам проще сделать самому, чем переделывать за другими. Это делает вас незаменимым, но ведет к выгоранию и не оставляет времени на настоящее управление.",
+                    recommendation: "Пришло время сместить фокус с «делания» на «управление». Тренинг «Лидер-коуч» научит вас перекладывать ответственность на сотрудников. Тариф «Оптимальный» даст вам пошаговые алгоритмы делегирования."
+                },
+                {
+                    title: "Аналитик",
+                    description: "Вы любите системный подход и порядок. Вы внедряете регламенты, строите процессы. Однако зачастую процессы ради процессов убивают живое общение и гибкость. Сотрудники могут формально выполнять KPI, но не гореть идеей.",
+                    recommendation: "Дополните свою любовь к системам искусством коммуникации. На тренинге «Лидер-коуч» вы поймете, как сочетать стройность процессов с гибкостью человеческих отношений. Тариф «VIP» с личной коуч-сессией поможет вам интегрировать подход."
+                },
+                {
+                    title: "Лидер-коуч",
+                    description: "Поздравляем! Вы интуитивно или осознанно используете лучшие практики управления. Вы не даете ответы, а помогаете найти их сотрудникам. Вы развиваете людей, и они отвечают вам лояльностью и результатом. Вы на верном пути.",
+                    recommendation: "Чтобы вывести свои навыки на абсолютный уровень и систематизировать знания, приходите на тренинг «Лидер-коуч». Углубленная программа тарифа «VIP» позволит вам отточить мастерство и решить самые сложные кейсы."
+                }
+            ];
+
+            // --- СОСТОЯНИЕ ПРИЛОЖЕНИЯ ---
+            let currentIndex = 0;               // 0-based индекс текущего вопроса
+            let answersWeight = [];              // массив весов выбранных ответов (длина = кол-во отвеченных)
+            let testCompleted = false;           // финальный результат показан?
+
+            // DOM элементы
+            const progressArea = document.getElementById('progressArea');
+            const contentArea = document.getElementById('contentArea');
+            const backBtn = document.getElementById('backBtn');
+            const currentQSpan = document.getElementById('currentQ');
+            const totalQSpan = document.getElementById('totalQ');
+            const progressPercent = document.getElementById('progressPercent');
+            const progressFill = document.getElementById('progressFill');
+            const headerSub = document.getElementById('headerSub');
+
+            const totalQuestions = questions.length;
+            totalQSpan.textContent = totalQuestions;
+
+            // --- ФУНКЦИИ ОБНОВЛЕНИЯ ПРОГРЕССА ---
+            function updateProgress() {
+                let answered = testCompleted ? totalQuestions : answersWeight.length;
+                let percent = (answered / totalQuestions) * 100;
+                progressFill.style.width = percent + '%';
+                progressPercent.textContent = Math.round(percent) + '%';
+                if (!testCompleted) {
+                    currentQSpan.textContent = Math.min(answered + 1, totalQuestions);
+                } else {
+                    currentQSpan.textContent = totalQuestions;
+                }
+            }
+
+            // --- ОТОБРАЖЕНИЕ ТЕКУЩЕГО ЭКРАНА (ВОПРОС ИЛИ РЕЗУЛЬТАТ) ---
+            function render() {
+                if (testCompleted) {
+                    renderResult();
+                } else {
+                    renderQuestion(currentIndex);
+                }
+                updateProgress();
+                // Показать/скрыть кнопку "Назад"
+                if (!testCompleted && currentIndex > 0) {
+                    backBtn.classList.remove('hidden');
+                } else {
+                    backBtn.classList.add('hidden');
+                }
+            }
+
+            // Отрисовка вопроса по индексу
+            function renderQuestion(index) {
+                const q = questions[index];
+                let html = `<div class="question-text">${q.text}</div>`;
+                html += `<div class="answers-list">`;
+                q.answers.forEach((ans, i) => {
+                    html += `<button class="answer-btn" data-answer-index="${i}">${ans.text}</button>`;
+                });
+                html += `</div>`;
+                contentArea.innerHTML = html;
+
+                // Добавляем обработчики на кнопки ответов
+                document.querySelectorAll('.answer-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const answerIndex = e.currentTarget.dataset.answerIndex;
+                        handleAnswer(parseInt(answerIndex));
+                    });
+                });
+                headerSub.innerText = `Вопрос ${index+1} из ${totalQuestions}`;
+            }
+
+            // Обработка выбора ответа
+            function handleAnswer(answerIdx) {
+                if (testCompleted) return;
+
+                const weight = questions[currentIndex].answers[answerIdx].weight;
+
+                // Если мы уже отвечали на этот вопрос в рамках сессии (например, вернулись назад) - заменить
+                if (answersWeight.length > currentIndex) {
+                    answersWeight[currentIndex] = weight;
+                } else {
+                    answersWeight.push(weight);
+                }
+
+                // Если это был последний вопрос — подсчет результата
+                if (currentIndex === totalQuestions - 1) {
+                    // Подсчет доминирующего веса
+                    calculateAndShowResult();
+                } else {
+                    // Иначе переходим к следующему вопросу
+                    currentIndex++;
+                    render();
+                }
+            }
+
+            // Подсчет и показ результата
+            function calculateAndShowResult() {
+                if (answersWeight.length !== totalQuestions) return;
+
+                // Частота весов (сколько раз выбран 1,2,3,4)
+                const freq = {1:0, 2:0, 3:0, 4:0};
+                answersWeight.forEach(w => freq[w]++);
+
+                // Находим вес с максимальной частотой
+                let maxCount = 0;
+                let dominantWeight = 1; // по умолчанию
+                for (let w = 1; w <=4; w++) {
+                    if (freq[w] > maxCount) {
+                        maxCount = freq[w];
+                        dominantWeight = w;
+                    }
+                }
+
+                // Если 4 доминирует, но есть много 3 — можно усилить логику, но для чистоты оставим так.
+                // Но по тесту у нас четыре результата: вес 1 -> индекс 0, вес 2 -> индекс 1, вес3 -> индекс2, вес4->индекс3
+                let resultIndex = dominantWeight - 1; // 1->0, 2->1, 3->2, 4->3
+                showResult(resultIndex);
+            }
+
+            // Финальный экран
+            function showResult(resultIdx) {
+                testCompleted = true;
+                const res = results[resultIdx];
+                let html = `<div class="result-box">`;
+                html += `<div class="result-title">${res.title}</div>`;
+                html += `<div class="result-description">${res.description}</div>`;
+                html += `<div class="result-recommendation">${res.recommendation}</div>`;
+                html += `<button class="reset-btn" id="resetTestBtn">⟲ Пройти тест заново</button>`;
+                html += `</div>`;
+                contentArea.innerHTML = html;
+                headerSub.innerText = 'Ваш результат';
+
+                document.getElementById('resetTestBtn').addEventListener('click', resetTest);
+                backBtn.classList.add('hidden'); // назад не нужен на результате
+                updateProgress();
+            }
+
+            // Сброс теста
+            function resetTest() {
+                currentIndex = 0;
+                answersWeight = [];
+                testCompleted = false;
+                render();
+                // Сброс заголовка
+                headerSub.innerText = 'Директор или Коуч?';
+            }
+
+            // Обработка кнопки "Назад"
+            function goBack() {
+                if (testCompleted) return;
+                if (currentIndex > 0) {
+                    // Удаляем последний отвеченный вес, если он соответствует текущему индексу
+                    if (answersWeight.length > currentIndex - 1) {
+                        answersWeight = answersWeight.slice(0, currentIndex);
+                    }
+                    currentIndex--;
+                    render();
+                }
+            }
+
+            // Инициализация и слушатели
+            document.addEventListener('DOMContentLoaded', () => {
+                render();
+                backBtn.addEventListener('click', goBack);
+            });
+
+        })();
+    </script>
+</body>
+</html>
